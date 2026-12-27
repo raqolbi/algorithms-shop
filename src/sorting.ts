@@ -36,3 +36,31 @@ export function mergeSort<T>(items: T[], compare: Compare<T>): T[] {
   const right = mergeSort(items.slice(middle), compare);
   return merge(left, right, compare);
 }
+
+type Choose = (from: number, to: number) => number;
+const theMiddle: Choose = (from, to) => Math.floor((from + to) / 2);
+
+// Chooses one item, the pivot. Smaller ones go to the left, larger ones to the right, and then the same with both sides.
+export function quickSort<T>(items: T[], compare: Compare<T>, choose = theMiddle): T[] {
+  const sorted = [...items];
+
+  function sortPart(from: number, to: number): void {
+    if (from >= to) return;
+    const pivot = sorted[choose(from, to)];
+    let left = from;
+    let right = to;
+    while (left <= right) {
+      while (compare(sorted[left], pivot) < 0) left++;
+      while (compare(sorted[right], pivot) > 0) right--;
+      if (left > right) break;
+      [sorted[left], sorted[right]] = [sorted[right], sorted[left]];
+      left++;
+      right--;
+    }
+    sortPart(from, right);
+    sortPart(left, to);
+  }
+
+  sortPart(0, sorted.length - 1);
+  return sorted;
+}
