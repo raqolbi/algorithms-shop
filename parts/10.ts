@@ -12,8 +12,8 @@ const time = (receipt: (typeof year)[number]) => {
   return receipt.time;
 };
 const week = between(year, from, to, time);
-console.log(`${year.length.toLocaleString("en-US")} receipts, ${week.length.toLocaleString("en-US")} of them from ${from} up to ${to}, found with ${looks} looks.`);
-console.log(`First: ${week[0].time}, last: ${week.at(-1)?.time}\n`);
+console.log(`${year.length.toLocaleString("en-US")} receipts, ${week.length.toLocaleString("en-US")} of them from ${from} up to ${to}.`);
+console.log(`Found with ${looks} looks. First: ${week[0].time}, last: ${week.at(-1)?.time}\n`);
 
 show([
   {

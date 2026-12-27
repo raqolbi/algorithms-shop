@@ -13,15 +13,16 @@ const count = (sort: (items: number[], compare: Compare<number>) => number[], it
   return comparisons;
 };
 
+console.log("How many comparisons, and how many milliseconds?");
 show(
   [1000, 2000, 4000, 8000, 16_000].map((items) => {
     const mixed = shuffle(Array.from({ length: items }, (_, i) => i), dice(7));
     return {
       items,
-      "comparisons, insertion": count(insertionSort, mixed),
-      "comparisons, merge": count(mergeSort, mixed),
-      "ms, insertion": milliseconds(() => insertionSort(mixed, (a, b) => a - b), 3),
-      "ms, merge": milliseconds(() => mergeSort(mixed, (a, b) => a - b)),
+      insertion: count(insertionSort, mixed),
+      merge: count(mergeSort, mixed),
+      "insertion, ms": milliseconds(() => insertionSort(mixed, (a, b) => a - b), 3),
+      "merge, ms": milliseconds(() => mergeSort(mixed, (a, b) => a - b)),
     };
   }),
 );

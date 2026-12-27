@@ -18,7 +18,7 @@ const shop = products.map(({ name }) => name.toLowerCase());
 const letters = "aiueokstnmpr";
 const many = Array.from({ length: 200_000 }, () => Array.from({ length: 5 + Math.floor(roll() * 10) }, () => letters[Math.floor(roll() * 12)]).join(""));
 
-console.log("Ten suggestions, a thousand times over. Milliseconds for one, and kB of memory");
+console.log("Ten suggestions, a thousand times. Milliseconds for one, kB of memory");
 show(
   ([["the shop", shop, "ins"], ["200,000 words", many, "sap"]] as [string, string[], string][]).map(([list, words, start]) => {
     const sorted = words.toSorted();
@@ -35,7 +35,7 @@ show(
       list,
       words: words.length,
       "filter, ms": thousand(() => words.filter((word) => word.startsWith(start)).slice(0, 10)),
-      "sorted list, ms": thousand(() => startingWith(sorted, start, 10)),
+      "sorted, ms": thousand(() => startingWith(sorted, start, 10)),
       "trie, ms": thousand(() => trie.startingWith(start, 10)),
       "trie, kB": kB,
     };

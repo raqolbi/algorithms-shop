@@ -4,6 +4,7 @@ import { steps, unsoldByWalking, unsoldWithSet } from "../src/unsold.ts";
 
 const year = customers(365);
 
+console.log("How many steps, and how many milliseconds?");
 show(
   [1, 7, 30, 365].map((days) => {
     const lines = year.slice(0, days * 180).flatMap((receipt) => receipt.lines);
@@ -14,6 +15,6 @@ show(
     };
     const walking = count(unsoldByWalking);
     const set = count(unsoldWithSet);
-    return { days, lines: lines.length, unsold: walking.unsold, "steps, walking": walking.steps, "steps, set": set.steps, "ms, walking": walking.ms, "ms, set": set.ms };
+    return { days, lines: lines.length, unsold: walking.unsold, walking: walking.steps, set: set.steps, "walking, ms": walking.ms, "set, ms": set.ms };
   }),
 );

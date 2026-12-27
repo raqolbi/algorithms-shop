@@ -20,11 +20,11 @@ show(
     const mixed = shuffle(neat, dice(7));
     return {
       items,
-      "already sorted": count(neat),
-      "ten new ones at the end": count(almost),
-      "all mixed up": count(mixed),
+      sorted: count(neat),
+      "ten new ones": count(almost),
+      "mixed up": count(mixed),
       backwards: count(neat.toReversed()),
-      "ms, mixed up": milliseconds(() => insertionSort(mixed, (a, b) => a - b), 3),
+      "mixed up, ms": milliseconds(() => insertionSort(mixed, (a, b) => a - b), 3),
     };
   }),
 );

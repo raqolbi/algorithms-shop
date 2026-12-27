@@ -34,5 +34,5 @@ for (const [name, notes] of drawers) {
     if (quick === undefined) stuck++;
     else if (quick > best) worse++;
   }
-  console.log(`${name}: of ${amounts} amounts, ${worse} times too many notes and ${stuck} times stuck`);
+  console.log(`${name}: of ${amounts} amounts, ${worse} too many notes, ${stuck} stuck`);
 }
