@@ -10,7 +10,7 @@ show(
   }),
 );
 
-const table = new HashTable<string>(1024);
+const table = new HashTable<string>({ drawers: 1024 });
 for (const product of products) table.set(product.barcode, product.name);
 
 console.log(`\n${products.length} products in ${table.drawers.length} drawers`);
