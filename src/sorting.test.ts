@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dice } from "./dice.ts";
-import { insertionSort, mergeSort } from "./sorting.ts";
+import { dice, shuffle } from "./dice.ts";
+import { insertionSort, mergeSort, quickSort } from "./sorting.ts";
 
-const SORTS = { insertionSort, mergeSort };
-
-for (const [name, sort] of Object.entries(SORTS)) {
+for (const [name, sort] of Object.entries({ insertionSort, mergeSort, quickSort })) {
   test(`${name}: the same as the real one`, () => {
     const roll = dice(7);
     for (let round = 0; round < 300; round++) {
@@ -15,7 +13,9 @@ for (const [name, sort] of Object.entries(SORTS)) {
       assert.deepEqual(items, before, "the list that went in stays as it was");
     }
   });
+}
 
+for (const [name, sort] of Object.entries({ insertionSort, mergeSort })) {
   test(`${name}: what is equal stays in order`, () => {
     const roll = dice(8);
     const items = Array.from({ length: 500 }, (_, number) => ({ number, price: Math.floor(roll() * 20) }));
@@ -25,3 +25,15 @@ for (const [name, sort] of Object.entries(SORTS)) {
     }
   });
 }
+
+test("quickSort: not slow on lists that are sorted, backwards, or all the same", () => {
+  const items = Array.from({ length: 10_000 }, (_, i) => i);
+  for (const list of [items, items.toReversed(), items.map(() => 1), shuffle(items, dice(9))]) {
+    let comparisons = 0;
+    quickSort(list, (a, b) => {
+      comparisons++;
+      return a - b;
+    });
+    assert.ok(comparisons < 300_000, `${comparisons}`);
+  }
+});
