@@ -20,7 +20,7 @@ const roll = dice(19);
 show(
   [10, 20, 40, 100].map((count) => {
     const many = Array.from({ length: count }, (_, i) => ({ name: `${i}`, kilos: 1 + Math.floor(roll() * 12), fee: 1000 * (1 + Math.floor(roll() * 15)) }));
-    return { orders: count, "all choices": (2 ** count).toPrecision(3), "cells in the table": count * 51, ms: milliseconds(() => fillBox(many, 50)) };
+    return { orders: count, "all choices": count < 50 ? (2 ** count).toLocaleString("en-US") : `a ${(2n ** BigInt(count)).toString().length}-digit number`, "cells in the table": count * 51, ms: milliseconds(() => fillBox(many, 50)) };
   }),
 );
 
