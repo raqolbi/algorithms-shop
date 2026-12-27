@@ -14,3 +14,25 @@ export function insertionSort<T>(items: T[], compare: Compare<T>): T[] {
   }
   return sorted;
 }
+
+// Two sorted piles become one. Only the two on top are ever compared.
+export function merge<T>(left: T[], right: T[], compare: Compare<T>): T[] {
+  const merged: T[] = [];
+  let l = 0;
+  let r = 0;
+  while (l < left.length && r < right.length) {
+    if (compare(left[l], right[r]) <= 0) merged.push(left[l++]);
+    else merged.push(right[r++]);
+  }
+  while (l < left.length) merged.push(left[l++]);
+  while (r < right.length) merged.push(right[r++]);
+  return merged;
+}
+
+export function mergeSort<T>(items: T[], compare: Compare<T>): T[] {
+  if (items.length < 2) return [...items];
+  const middle = Math.floor(items.length / 2);
+  const left = mergeSort(items.slice(0, middle), compare);
+  const right = mergeSort(items.slice(middle), compare);
+  return merge(left, right, compare);
+}
