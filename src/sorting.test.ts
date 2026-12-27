@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { dice } from "./dice.ts";
-import { insertionSort } from "./sorting.ts";
+import { insertionSort, mergeSort } from "./sorting.ts";
 
-const SORTS = { insertionSort };
+const SORTS = { insertionSort, mergeSort };
 
 for (const [name, sort] of Object.entries(SORTS)) {
   test(`${name}: the same as the real one`, () => {
