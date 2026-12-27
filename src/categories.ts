@@ -1,0 +1,33 @@
+// The way a database keeps them: every row knows its parent, and nothing else.
+export type Row = { id: number; name: string; parent?: number };
+
+export const categories: Row[] = [
+  { id: 1, name: "Food" },
+  { id: 2, name: "Drinks" },
+  { id: 3, name: "Household" },
+  { id: 4, name: "Personal care" },
+  { id: 5, name: "Noodles", parent: 1 },
+  { id: 6, name: "Instant noodles", parent: 5 },
+  { id: 7, name: "Dry noodles", parent: 5 },
+  { id: 8, name: "Snacks", parent: 1 },
+  { id: 9, name: "Biscuits", parent: 8 },
+  { id: 10, name: "Chips", parent: 8 },
+  { id: 11, name: "For the kitchen", parent: 1 },
+  { id: 12, name: "Rice", parent: 11 },
+  { id: 13, name: "Flour", parent: 11 },
+  { id: 14, name: "Cooking oil", parent: 11 },
+  { id: 15, name: "Sauce", parent: 11 },
+  { id: 16, name: "Spices", parent: 11 },
+  { id: 17, name: "Coffee", parent: 2 },
+  { id: 18, name: "Tea", parent: 2 },
+  { id: 19, name: "Milk", parent: 2 },
+  { id: 20, name: "Juice", parent: 2 },
+  { id: 21, name: "Laundry", parent: 3 },
+  { id: 22, name: "Detergent", parent: 21 },
+  { id: 23, name: "Softener", parent: 21 },
+  { id: 24, name: "Dish soap", parent: 3 },
+  { id: 25, name: "Floor cleaner", parent: 3 },
+  { id: 26, name: "Soap", parent: 4 },
+  { id: 27, name: "Shampoo", parent: 4 },
+  { id: 28, name: "Toothpaste", parent: 4 },
+];
